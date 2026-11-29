@@ -1,0 +1,123 @@
+
+<!-- saved from url=(0045)file:///C:/Users/HP/Documents/index.html.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>index.html
+
+
+
+
+
+
+
+
+  <title>Krishi Leaf Disease Detector</title>
+
+  <script src="./Krishi Leaf Disease Detector_files/tf.min.js.download"></script>
+
+  <script src="./Krishi Leaf Disease Detector_files/teachablemachine-image.min.js.download"></script>
+
+
+
+
+
+  <h1>🌱 Krishi Leaf Disease Detector</h1>
+
+  <input type="file" id="imageInput" accept="image/*">
+
+  <br><br>
+
+  <img id="preview" width="250" src="blob:null/810e0bd2-08fd-4411-b019-a57c8c02734f">
+
+  <br><br>
+
+  <button onclick="predict()">Detect Disease</button>
+
+  <h2 id="result">Model loading failed. Check your URL.</h2>
+
+  <script>
+
+    const MODEL_URL =
+
+      "https://teachablemachine.withgoogle.com/models/Hw03ehrkY/";
+
+    let model;
+
+    async function loadModel() {
+
+      model = await tmImage.load(
+
+        MODEL_URL + "model.json",
+
+        MODEL_URL + "metadata.json"
+
+      );
+
+      document.getElementById("result").innerText =
+
+        "AI Model Ready!";
+
+    }
+
+    document.getElementById("imageInput")
+
+      .addEventListener("change", function(event) {
+
+        const file = event.target.files[0];
+
+        if (file) {
+
+          document.getElementById("preview").src =
+
+            URL.createObjectURL(file);
+
+        }
+
+      });
+
+    async function predict() {
+
+      if (!model) {
+
+        alert("Please wait for the model to load.");
+
+        return;
+
+      }
+
+      const image = document.getElementById("preview");
+
+      if (!image.src) {
+
+        alert("Please upload a leaf image.");
+
+        return;
+
+      }
+
+      const predictions = await model.predict(image);
+
+      predictions.sort((a, b) => b.probability - a.probability);
+
+      document.getElementById("result").innerText =
+
+        predictions[0].className + " - " +
+
+        (predictions[0].probability * 100).toFixed(2) + "%";
+
+    }
+
+    loadModel().catch(error => {
+
+      document.getElementById("result").innerText =
+
+        "Model loading failed. Check your URL.";
+
+      console.error(error);
+
+    });
+
+  </script>
+
+
+
+
+</body></html>
